@@ -1,0 +1,43 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "NomNomHourEventsSchema",
+  "type": "object",
+  "properties": {
+    "events": {
+      "type": "array",
+      "description": "List of event objects extracted from the email.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "neighborhood": {
+            "type": "string",
+            "description": "Neighborhood or area of the event, e.g. Culver City or Echo Park."
+          },
+          "day": {
+            "type": "string",
+            "description": "Day of the week, e.g. Fri, Sat, Sun."
+          },
+          "date": {
+            "type": "string",
+            "description": "Date in M/D format, e.g. 10/4."
+          },
+          "short_description": {
+            "type": "string",
+            "description": "Clean, casual one-sentence description of the event (15–25 words, no punctuation at the end)."
+          },
+          "link": {
+            "type": "string",
+            "description": "URL for more information or the event post."
+          },
+          "html": {
+            "type": "string",
+            "description": "Formatted HTML for this event, following NNH style."
+          }
+        },
+        "required": ["short_description", "html"]
+      }
+    }
+  },
+  "required": ["events"],
+  "additionalProperties": false
+}
